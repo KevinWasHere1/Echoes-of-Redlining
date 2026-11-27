@@ -8,7 +8,7 @@ This project combines 1930s Home Owners' Loan Corporation (HOLC) redlining maps 
 
 ## Key Findings
 
-![HOLC grade vs pollution burden]
+![HOLC grade vs pollution burden](Images/grade_vs_pollution.png)
 
 - **Worse historical grades track with higher pollution today.** Across the 15 ZIP codes with both a historical HOLC grade and modern pollution data, grade correlates with CalEnviroScreen Pollution Burden Score at **r ≈ 0.62 (p ≈ 0.01)**.
 - **The pattern is broad, not driven by a single pollutant.** Impaired waters, solid waste, groundwater threats, toxic releases and diesel particulate matter all rise as HOLC grades get worse.
@@ -16,7 +16,7 @@ This project combines 1930s Home Owners' Loan Corporation (HOLC) redlining maps 
 - **Redlining and present-day poverty are tightly entangled.** In a regression that includes both, multicollinearity in the small sample keeps either one from being significant on its own (R² = 0.42). Historical grade and modern poverty correlate at r ≈ 0.67.
 - **San Diego as a whole is less burdened than counties like Los Angeles and Fresno**, but inequality *within* the county still follows historical redlining lines.
 
-![Redlined vs higher-grade ZIP codes]
+![Redlined vs higher-grade ZIP codes](Images/redlined_vs_higher_grade.png)
 
 ## Data
 
@@ -32,7 +32,7 @@ This project combines 1930s Home Owners' Loan Corporation (HOLC) redlining maps 
 - **Redlining score:** Neighborhoods were graded A–D, and many ZIP codes span several grades, so each ZIP code got an **area-weighted average HOLC grade** (A = 1 → D = 4).
 - **Analysis:** Pearson correlation, Welch's two-sample t-test, OLS regression controlling for poverty (`statsmodels`), and feature comparison using adjusted R².
 
-**Tools:** Python, pandas, NumPy, SciPy, statsmodels, scikit-learn, matplotlib, seaborn, Jupyter
+**Tools:** Python, pandas, NumPy, SciPy, statsmodels, matplotlib, seaborn, Jupyter
 
 ## Limitations
 
@@ -43,11 +43,18 @@ This project combines 1930s Home Owners' Loan Corporation (HOLC) redlining maps 
 ## Running the Notebook
 
 ```bash
-pip install pandas numpy scipy statsmodels scikit-learn matplotlib seaborn requests tqdm
+pip install pandas numpy scipy statsmodels matplotlib seaborn requests tqdm
 jupyter notebook 03-FinalProject.ipynb
 ```
 
 The notebook downloads the raw data automatically into `data/00-raw/`.
+
+## My Role
+
+- **Found and evaluated the data:** identified CalEnviroScreen, the University of Richmond's Mapping Inequality project, and San Diego County's ZIP code/region data as sources that could be joined to answer the question
+- **Framed the project:** developed the research question and hypothesis
+- **Cleaned all three datasets:** handled missing values and zero-population tracts, collapsed census tracts to ZIP codes using population-weighted means, and turned overlapping HOLC neighborhoods into an area-weighted grade per ZIP code
+- **Visualization:** built the Estimated HOLC Grades by ZIP Code charts
 
 ## Team
 
@@ -58,4 +65,4 @@ Built as the final project for **COGS 108: Data Science in Practice** at UC San 
 - **Nuraiym Mirbekova**: analysis, methodology, visualization
 - **Grace Beatty**: analysis, data curation, visualization
 
-The `00`–`02` notebooks document the project's earlier stages (proposal, data checkpoint, EDA).
+Earlier project stages (proposal, data checkpoint, EDA) are in the [`process/`](process/) folder.
