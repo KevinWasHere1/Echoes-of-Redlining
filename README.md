@@ -1,17 +1,61 @@
-This is your group repo for your final project for COGS108.
+# Echoes of Redlining
 
-This repository is private, and is only visible to the course instructors and your group mates; it is not visible to anyone else.
+**Do San Diego neighborhoods that were redlined in the 1930s still carry a heavier pollution burden today?**
 
-Template notebooks for each component are provided. The numbers on the notebook filenames provides the order things are due.  See the syllabus for the due dates in your quarter.
+This project combines 1930s Home Owners' Loan Corporation (HOLC) redlining maps with California's modern CalEnviroScreen environmental data to test whether historical housing discrimination still shows up in present-day environmental health disparities across San Diego County ZIP codes.
 
-You will be graded based solely on the numbered Jupyter notebooks in this repository.  You will recieve your grade and feedback on how to improve via GitHub Issues on this repository. 
+---
 
-We have created a suggested organization for your repo, including directory structures for storing `./data`, `./results`, and for creating `./modules` that your notebooks can import. 
+## Key Findings
 
-Its worth noting that `./data` is for storing local copies of the data, but by default this repo is configured to **not** allow you to store common datafiles in GitHub.  This is because GitHub has low limits on maximum file and repo size.  So instead you would download your data direct from its original provider or from your personal cloud storage. There are scripts inside some of the notebooks to download data from any URL to `./data`.  If you wish to remove this limitation and store small data files directly in your GitHub you should edit your `.gitignore` file.
+![HOLC grade vs pollution burden]
 
-But this is *your* repo. You are free to manage the repo as you see fit, edit this README, add data files anywhere you want, etc. So long as there are the four numbered Jupyter notebooks in place on the due dates with the required information, the rest is up to you. 
+- **Worse historical grades track with higher pollution today.** Across the 15 ZIP codes with both a historical HOLC grade and modern pollution data, grade correlates with CalEnviroScreen Pollution Burden Score at **r ≈ 0.62 (p ≈ 0.01)**.
+- **The pattern is broad, not driven by a single pollutant.** Impaired waters, solid waste, groundwater threats, toxic releases and diesel particulate matter all rise as HOLC grades get worse.
+- **Redlined (C/D) ZIP codes average a higher pollution burden** than higher-graded (A/B) ZIP codes: 5.58 vs 4.79. With only 15 ZIP codes, the group difference is suggestive but not statistically significant (Welch's t-test, p = 0.085).
+- **Redlining and present-day poverty are tightly entangled.** In a regression that includes both, multicollinearity in the small sample keeps either one from being significant on its own (R² = 0.42). Historical grade and modern poverty correlate at r ≈ 0.67.
+- **San Diego as a whole is less burdened than counties like Los Angeles and Fresno**, but inequality *within* the county still follows historical redlining lines.
 
-At the final project date there is an option to make your final project visible to others.  If you choose this option your repo will become publicly visible. 
+![Redlined vs higher-grade ZIP codes]
 
-Also, you are encouraged to share this project after the course and to add it to your portfolio. If your repo is public you may fork it. If it is private you may follow [these instructions](https://docs.google.com/document/d/1_PP-vlsyWjNegGGsmeDB5B-ltjYW1Db14q9dx3HM9e4/edit?usp=sharing)
+## Data
+
+| Dataset | Source | Used for |
+|---|---|---|
+| CalEnviroScreen 5.0 (draft) | [CA Office of Environmental Health Hazard Assessment](https://data.ca.gov/dataset/draft-calenviroscreen-5-0) | Pollution and socioeconomic indicators for ~9,100 census tracts |
+| Mapping Inequality | [University of Richmond](https://dsl.richmond.edu/panorama/redlining/) | 1930s HOLC neighborhood grades (A–D), mapped to modern ZIP codes |
+| SD County ZIP Codes & HHSA Regions | [San Diego County](https://www.sandiegocounty.gov/) | Linking ZIP codes to county regions |
+
+## Methods
+
+- **Cleaning and aggregation:** Filtered to San Diego County, removed zero-population tracts, imputed missing values with medians, and collapsed census tracts to ZIP codes using **population-weighted means**.
+- **Redlining score:** Neighborhoods were graded A–D, and many ZIP codes span several grades, so each ZIP code got an **area-weighted average HOLC grade** (A = 1 → D = 4).
+- **Analysis:** Pearson correlation, Welch's two-sample t-test, OLS regression controlling for poverty (`statsmodels`), and feature comparison using adjusted R².
+
+**Tools:** Python, pandas, NumPy, SciPy, statsmodels, scikit-learn, matplotlib, seaborn, Jupyter
+
+## Limitations
+
+- **Small sample.** Only 15 ZIP codes overlap with historical HOLC maps, which limits statistical power.
+- **ZIP-level grades are approximations.** HOLC neighborhoods don't line up with modern ZIP boundaries.
+- **Correlation, not causation.** Poverty and other factors are deeply intertwined with redlining history.
+
+## Running the Notebook
+
+```bash
+pip install pandas numpy scipy statsmodels scikit-learn matplotlib seaborn requests tqdm
+jupyter notebook 03-FinalProject.ipynb
+```
+
+The notebook downloads the raw data automatically into `data/00-raw/`.
+
+## Team
+
+Built as the final project for **COGS 108: Data Science in Practice** at UC San Diego.
+
+- **Kevin Sears**: background research, data curation, conceptualization, writing
+- **Adrian Toma**: analysis, visualization, methodology, data curation
+- **Nuraiym Mirbekova**: analysis, methodology, visualization
+- **Grace Beatty**: analysis, data curation, visualization
+
+The `00`–`02` notebooks document the project's earlier stages (proposal, data checkpoint, EDA).
